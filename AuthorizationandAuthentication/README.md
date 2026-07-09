@@ -345,4 +345,3 @@ App.jsx
 | `useContext(Context)` | Any radio tuned to that frequency |
 | Custom hook (`usePrime`) | A labeled preset button so you don't have to remember the frequency number |
 
-Want me to drop a polished version of this (formatted with your project's actual file names) straight into the **README** as a new section?
