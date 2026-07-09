@@ -1,0 +1,16 @@
+
+.not-found-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  padding: 40px 20px;
+  background-color: #f8f9fa;
+}
+
+.not-found-img {
+  width: 90%;
+  max-width: 400px;
+  object-fit: contain;
+}

@@ -1,0 +1,483 @@
+/* ==========================================================================
+   Design tokens - every color/font/spacing decision in this file traces
+   back to one of these variables, so the whole theme can be adjusted here.
+   ========================================================================== */
+:root {
+  --color-bg: #ece9e2;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f5f3ee;
+  --color-ink: #22303f;
+  --color-ink-soft: #5c6b7a;
+  --color-accent: #2f6f63;
+  --color-accent-dark: #21514a;
+  --color-high: #c1440e;
+  --color-medium: #9c6b0f;
+  --color-low: #4c7a4b;
+  --color-perforation: #c7c1b2;
+
+  --font-display: 'Special Elite', cursive;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius: 10px;
+  --shadow-card: 0 6px 20px rgba(34, 48, 63, 0.08);
+}
+
+/* ==========================================================================
+   Page layout
+   ========================================================================== */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px 64px;
+}
+
+.ledger-card {
+  width: 100%;
+  max-width: 720px;
+  background-color: var(--color-surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  padding: 32px;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.app-header {
+  margin-bottom: 28px;
+}
+
+.app-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 6px;
+}
+
+.app-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+@media screen and (min-width: 600px) {
+  .app-title {
+    font-size: 34px;
+  }
+}
+
+/* ==========================================================================
+   Form
+   ========================================================================== */
+.todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px dashed var(--color-perforation);
+}
+
+.text-input,
+.notes-input,
+.date-picker-input,
+.priority-select select {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-ink);
+  border: 1px solid #d9d5c9;
+  border-radius: 8px;
+  padding: 10px 12px;
+  outline: none;
+  background-color: var(--color-surface);
+  transition: border-color 0.2s ease;
+  width: 100%;
+}
+
+.text-input:focus,
+.notes-input:focus,
+.date-picker-input:focus,
+.priority-select select:focus {
+  border-color: var(--color-accent);
+}
+
+.notes-input {
+  resize: vertical;
+  min-height: 60px;
+  font-family: var(--font-body);
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.date-picker,
+.priority-select {
+  flex: 1 1 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.date-picker-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.primary-button,
+.secondary-button {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.primary-button {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.primary-button:hover {
+  background-color: var(--color-accent-dark);
+}
+
+.secondary-button {
+  background-color: var(--color-surface-soft);
+  color: var(--color-ink);
+}
+
+.secondary-button:hover {
+  background-color: #ebe7dd;
+}
+
+/* ==========================================================================
+   Filter bar
+   ========================================================================== */
+.filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.status-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.status-tab {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  background-color: var(--color-surface-soft);
+  border: none;
+  border-radius: 999px;
+  padding: 7px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.status-tab-active {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.date-filter {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Todo list + cards ("library due-date card" theme)
+   ========================================================================== */
+.todo-list {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.empty-state {
+  text-align: center;
+  font-style: italic;
+  color: var(--color-ink-soft);
+  padding: 40px 0;
+}
+
+.todo-card {
+  display: flex;
+  background-color: var(--color-surface);
+  border: 1px solid #ece8dd;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.todo-card-completed .todo-title {
+  text-decoration: line-through;
+  color: var(--color-ink-soft);
+}
+
+.todo-main {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+  padding: 18px;
+  min-width: 0; /* lets long titles/notes wrap instead of overflowing */
+}
+
+.todo-checkbox {
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  accent-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.todo-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.todo-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.todo-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  word-break: break-word;
+}
+
+.todo-due-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-ink-soft);
+  margin: 0;
+}
+
+.notes-toggle {
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  width: fit-content;
+}
+
+.todo-notes {
+  font-size: 13px;
+  color: var(--color-ink-soft);
+  background-color: var(--color-surface-soft);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 2px;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.link-button-danger {
+  color: var(--color-high);
+}
+
+/* The countdown stub - punched-card look via dashed border + circular notches */
+.todo-stub {
+  flex-shrink: 0;
+  width: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px 8px;
+  background-color: var(--color-surface-soft);
+  border-left: 2px dashed var(--color-perforation);
+  position: relative;
+}
+
+.todo-stub::before,
+.todo-stub::after {
+  content: '';
+  position: absolute;
+  left: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--color-bg);
+}
+
+.todo-stub::before {
+  top: -8px;
+}
+
+.todo-stub::after {
+  bottom: -8px;
+}
+
+.stub-days {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-ink);
+}
+
+.stub-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-soft);
+  margin: 4px 0 0;
+}
+
+.due-status-overdue .stub-days,
+.due-status-overdue .stub-label,
+.due-status-today .stub-days,
+.due-status-today .stub-label {
+  color: var(--color-high);
+}
+
+.due-status-soon .stub-days,
+.due-status-soon .stub-label {
+  color: var(--color-medium);
+}
+
+.due-status-upcoming .stub-days,
+.due-status-upcoming .stub-label {
+  color: var(--color-accent);
+}
+
+/* ==========================================================================
+   Priority badge
+   ========================================================================== */
+.priority-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.priority-high {
+  background-color: rgba(193, 68, 14, 0.12);
+  color: var(--color-high);
+}
+
+.priority-medium {
+  background-color: rgba(156, 107, 15, 0.14);
+  color: var(--color-medium);
+}
+
+.priority-low {
+  background-color: rgba(76, 122, 75, 0.14);
+  color: var(--color-low);
+}
+
+/* ==========================================================================
+   Mobile responsiveness
+   ========================================================================== */
+@media screen and (max-width: 600px) {
+  .ledger-card {
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .status-tabs {
+    justify-content: center;
+  }
+
+  .date-filter {
+    justify-content: space-between;
+  }
+
+  /* Stack the card vertically: content on top, stub as a full-width strip below */
+  .todo-card {
+    flex-direction: column;
+  }
+
+  .todo-stub {
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    gap: 8px;
+    border-left: none;
+    border-top: 2px dashed var(--color-perforation);
+    padding: 10px;
+  }
+
+  /* Notches don't translate well to a horizontal edge, so hide them on mobile */
+  .todo-stub::before,
+  .todo-stub::after {
+    display: none;
+  }
+
+  .stub-label {
+    margin: 0;
+  }
+}

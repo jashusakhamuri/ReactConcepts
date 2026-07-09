@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: #1b1b2f;
+  font-family: 'Inter', sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+/*
+CONCEPT NOTES
+-------------
+This file is the one GLOBAL stylesheet for the whole app (imported once
+in main.jsx/index.js - the file that calls createRoot(...).render(<App/>)
+- not inside individual components). Everything else (Header/index.css,
+Cart/index.css, etc.) is SCOPED BY CONVENTION to its own component: each
+file only styles class names that its own component renders, but there's
+no real CSS isolation happening (that would need CSS Modules or
+styled-components) - it's the developer's job to keep class names from
+colliding, which is why every stylesheet in this project uses specific
+prefixed names like "cart-item-remove" rather than something generic
+like ".title".
+
+`* { box-sizing: border-box }` changes how width/height are calculated
+for every element: padding and border are included INSIDE the stated
+width instead of being added on top of it. Without this, a card set to
+width: 220px with 16px of padding would actually render 252px wide,
+which makes grid layouts like .product-list unpredictable.
+*/

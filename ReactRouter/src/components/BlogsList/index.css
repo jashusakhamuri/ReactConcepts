@@ -1,0 +1,161 @@
+/* =============================================
+   BLOGS LIST PAGE
+   ============================================= */
+
+/*
+  Page wrapper — center all content vertically
+  and horizontally on the page.
+*/
+.blog-list-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 16px;
+  min-height: 60vh;
+  background-color: #f8f9fa;
+}
+
+/*
+  Section heading above the blog cards.
+*/
+.blogs-title {
+  font-family: 'Roboto', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+/* =============================================
+   LOADING SPINNER
+   A pure CSS spinning circle — no library needed.
+   border-top gets a blue color, others stay gray,
+   and we rotate it endlessly with @keyframes.
+   ============================================= */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+@keyframes spin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.custom-spinner {
+  width: 52px;
+  height: 52px;
+  border: 5px solid #e2e8f0;       /* light gray ring */
+  border-top-color: #4f46e5;       /* indigo spinning arc */
+  border-radius: 50%;
+  animation: spin 0.85s linear infinite;
+}
+
+.loading-text {
+  margin-top: 16px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  color: #718096;
+}
+
+/* =============================================
+   ERROR STATE
+   ============================================= */
+.error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  width: 100%;
+}
+
+.error-content {
+  text-align: center;
+  max-width: 420px;
+  background: #fff;
+  padding: 36px 28px;
+  border-radius: 12px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+}
+
+.error-title {
+  font-family: 'Roboto', sans-serif;
+  font-size: 20px;
+  color: #e53e3e;
+  margin-bottom: 10px;
+}
+
+.error-message {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  color: #718096;
+  margin-bottom: 20px;
+}
+
+/*
+  "Try Again" button — filled blue, easy to spot.
+*/
+.retry-button {
+  padding: 10px 24px;
+  background-color: #4f46e5;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: 'Roboto', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.retry-button:hover {
+  background-color: #4338ca;
+}
+
+/* =============================================
+   BLOG GRID
+   Single column on mobile, two columns on wider
+   screens so cards aren't too stretched.
+   ============================================= */
+.blog-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  width: 100%;
+  max-width: 720px;
+}
+
+@media screen and (min-width: 700px) {
+  .blog-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* =============================================
+   EMPTY STATE
+   ============================================= */
+.empty-state {
+  text-align: center;
+  color: #718096;
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  padding: 40px 0;
+}
+
+/* =============================================
+   DEBUG INFO (only visible in dev mode)
+   ============================================= */
+.debug-info {
+  margin-top: 20px;
+  background: #f1f5f9;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #475569;
+  font-family: monospace;
+  width: 100%;
+  max-width: 720px;
+}

@@ -1,0 +1,56 @@
+.redux-info{
+    width:90%;
+    max-width:1100px;
+    margin:40px auto;
+    padding:30px;
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+    line-height:1.8;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.redux-info h1{
+    text-align:center;
+    color:#2563eb;
+}
+
+.redux-info h2{
+    color:#0f766e;
+    margin-top:30px;
+}
+
+.redux-info p{
+    font-size:17px;
+}
+
+.redux-info pre{
+    background:#1e293b;
+    color:#fff;
+    padding:15px;
+    border-radius:8px;
+    overflow-x:auto;
+}
+
+.redux-info table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+.redux-info table,
+.redux-info th,
+.redux-info td{
+    border:1px solid #ccc;
+}
+
+.redux-info th,
+.redux-info td{
+    padding:12px;
+    text-align:left;
+}
+
+.redux-info th{
+    background:#2563eb;
+    color:white;
+}

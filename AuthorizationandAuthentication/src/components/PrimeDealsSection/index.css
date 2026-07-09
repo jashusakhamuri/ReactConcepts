@@ -1,0 +1,121 @@
+.prime-deals-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background-color: #f5f5f7;
+  border-radius: 16px;
+  padding: 40px 20px;
+  margin-top: 24px;
+}
+
+.prime-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid #e4e4ea;
+  border-top-color: #c9a227;
+  animation: prime-spin 0.8s linear infinite;
+}
+
+@keyframes prime-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.prime-loading-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #6f6f78;
+  margin: 0;
+}
+
+.prime-deals-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-top: 24px;
+}
+
+.prime-deals-success {
+  background: linear-gradient(120deg, #fdf6e3, #fbecc4);
+  border: 1px solid #e9c46a;
+}
+
+.prime-deals-failure {
+  background: #f5f5f7;
+  border: 1px dashed #c7c7d1;
+}
+
+.prime-deals-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #a5790f;
+  margin: 0 0 6px;
+}
+
+.prime-deals-failure .prime-deals-eyebrow {
+  color: #6f6f78;
+}
+
+.prime-deals-heading {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1b1b2f;
+  margin: 0 0 8px;
+}
+
+.prime-deals-subtext {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #4d4d57;
+  margin: 0;
+  max-width: 480px;
+}
+
+.prime-deals-preview {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.prime-deals-preview-item {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 10px rgba(201, 162, 39, 0.25);
+}
+
+.prime-deals-preview-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.prime-deals-lock {
+  font-size: 34px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .prime-deals-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .prime-deals-preview {
+    align-self: flex-start;
+  }
+}

@@ -1,0 +1,252 @@
+/*
+=========================================
+Global Styles
+
+Applied to the entire application.
+
+=========================================
+*/
+
+/* Remove default browser spacing */
+
+* {
+  margin: 0;
+  padding: 0;
+ 
+  box-sizing: border-box;
+}
+
+/* Body Styling */
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f7fb;
+  margin-top: 0;
+}
+
+.stopwatch-container {
+ margin: 100px auto;
+ max-width: 600px;
+ padding: 2rem;
+ background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+ border-radius: 20px;
+ box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+ color: white;
+ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.stopwatch-header {
+ text-align: center;
+ margin-bottom: 2rem;
+}
+
+.stopwatch-display {
+ font-size: 3.5rem;
+ font-weight: 300;
+ text-align: center;
+ margin-bottom: 1rem;
+ letter-spacing: 0.1em;
+ text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+ font-family: 'Courier New', monospace;
+}
+
+.stopwatch-display span {
+ display: inline-block;
+ background: rgba(255, 255, 255, 0.1);
+ padding: 0.5rem 1rem;
+ border-radius: 10px;
+ backdrop-filter: blur(10px);
+ margin: 0 0.25rem;
+}
+
+.stats-display {
+ text-align: center;
+ margin-bottom: 2rem;
+ opacity: 0.9;
+ font-size: 1.1rem;
+}
+
+.controls {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+ gap: 1rem;
+ margin-bottom: 2rem;
+}
+
+.control-btn {
+ padding: 1rem 1.5rem;
+ border: none;
+ border-radius: 12px;
+ font-size: 1rem;
+ font-weight: 600;
+ cursor: pointer;
+ transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ position: relative;
+ overflow: hidden;
+ text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+ text-align: center;
+ transition: transform 0.2s, box-shadow 0.2s, background 0.3s; 
+}
+
+.control-btn::before {
+ content: '';
+ position: absolute;
+ top: 50%;
+ left: 50%;
+ width: 0;
+ height: 0;
+ border-radius: 50%;
+ background: rgba(255, 255, 255, 0.3);
+ transform: translate(-50%, -50%);
+ transition: width 0.4s, height 0.4s;
+}
+
+.control-btn:hover::before {
+ width: 300px;
+ height: 300px;
+}
+
+.control-btn.start {
+ background: linear-gradient(135deg, #4CAF50, #45a049);
+}
+
+.control-btn.start:hover {
+ transform: translateY(-2px);
+ box-shadow: 0 10px 20px rgba(76, 175, 80, 0.3);
+}
+
+.control-btn.stop {
+ background: linear-gradient(135deg, #FF9800, #F57C00);
+ color: white;
+}
+
+.control-btn.stop:hover {
+ transform: translateY(-2px);
+ box-shadow: 0 10px 20px rgba(255, 152, 0, 0.3);
+ background: linear-gradient(135deg, #E65100, #BF360C);
+}
+
+.control-btn.reset {
+ background: linear-gradient(135deg, #f44336, #d32f2f);
+ color: white;
+}
+
+.control-btn.reset:hover {
+ transform: translateY(-2px);
+ box-shadow: 0 10px 20px rgba(244, 67, 54, 0.3);
+ background: linear-gradient(135deg, #B71C1C, #880E4F);
+}
+
+.control-btn.lap {
+ background: linear-gradient(135deg, #9C27B0, #7B1FA2);
+ color: white;
+}
+
+.control-btn.lap:hover {
+ transform: translateY(-2px);
+ box-shadow: 0 10px 20px rgba(156, 39, 176, 0.3);
+ background: linear-gradient(135deg, #6A1B9A, #4A148C);
+}
+
+.controls button:disabled {
+ opacity: 0.5;
+ cursor: not-allowed;
+ transform: none !important;
+}
+
+.laps-display {
+ background: rgba(255, 255, 255, 0.1);
+ backdrop-filter: blur(10px);
+ border-radius: 15px;
+ padding: 1.5rem;
+ max-height: 300px;
+ overflow-y: auto;
+}
+
+.laps-title {
+ font-size: 1.3rem;
+ margin-bottom: 1rem;
+ opacity: 0.9;
+ text-align: center;
+ font-weight: 500;
+}
+
+.lap-item {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ padding: 0.75rem;
+ margin-bottom: 0.5rem;
+ background: rgba(255, 255, 255, 0.05);
+ border-radius: 8px;
+ transition: all 0.3s ease;
+ border-left: 4px solid rgba(255, 255, 255, 0.3);
+}
+
+.lap-item:hover {
+ background: rgba(255, 255, 255, 0.1);
+ border-left-color: rgba(255, 255, 255, 0.5);
+ transform: translateX(5px);
+}
+
+.lap-number {
+ font-weight: 600;
+ font-size: 0.95rem;
+ color: rgba(255, 255, 255, 0.8);
+}
+
+.lap-time {
+ font-family: 'Courier New', monospace;
+ font-size: 1.2rem;
+ font-weight: 400;
+ color: white;
+}
+
+.no-laps {
+ text-align: center;
+ color: rgba(255, 255, 255, 0.6);
+ font-style: italic;
+ padding: 2rem;
+}
+
+@media (max-width: 600px) {
+ .stopwatch-container {
+ padding: 1rem;
+ }
+ 
+ .stopwatch-display {
+ font-size: 2.5rem;
+ }
+ 
+ .controls {
+ grid-template-columns: repeat(2, 1fr);
+ gap: 0.75rem;
+ }
+ 
+ .control-btn {
+ padding: 0.8rem 1rem;
+ font-size: 0.9rem;
+ }
+}
+
+@keyframes pulse {
+ 0% {
+ transform: scale(1);
+ }
+ 50% {
+ transform: scale(1.05);
+ }
+ 100% {
+ transform: scale(1);
+ }
+}
+
+.is-running .stopwatch-display {
+ animation: pulse 1s infinite;
+}
+
+.is-running .stopwatch-display span {
+ background: rgba(255, 255, 255, 0.2);
+}

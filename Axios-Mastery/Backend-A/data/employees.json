@@ -1,0 +1,22 @@
+[
+  { "id": 1, "name": "John Carter", "department": "QA", "salary": 45000 },
+  { "id": 2, "name": "Priya Sharma", "department": "Engineering", "salary": 72000 },
+  { "id": 3, "name": "Wei Zhang", "department": "Design", "salary": 61000 },
+  { "id": 4, "name": "Emma Wilson", "department": "Marketing", "salary": 55000 },
+  { "id": 5, "name": "Carlos Diaz", "department": "Engineering", "salary": 78000 },
+  { "id": 6, "name": "Fatima Khan", "department": "HR", "salary": 50000 },
+  { "id": 7, "name": "Liam Brown", "department": "Sales", "salary": 58000 },
+  { "id": 8, "name": "Sofia Rossi", "department": "QA", "salary": 47000 },
+  { "id": 9, "name": "Noah Kim", "department": "Engineering", "salary": 81000 },
+  { "id": 10, "name": "Ava Patel", "department": "Design", "salary": 63000 },
+  { "id": 11, "name": "Lucas Müller", "department": "Finance", "salary": 69000 },
+  { "id": 12, "name": "Mia Johnson", "department": "Marketing", "salary": 54000 },
+  { "id": 13, "name": "Ethan Nguyen", "department": "Engineering", "salary": 75000 },
+  { "id": 14, "name": "Isabella Rossi", "department": "Sales", "salary": 59000 },
+  { "id": 15, "name": "Aarav Mehta", "department": "Engineering", "salary": 80000 },
+  { "id": 16, "name": "Olivia Davis", "department": "HR", "salary": 51000 },
+  { "id": 17, "name": "Yusuf Demir", "department": "Finance", "salary": 70000 },
+  { "id": 18, "name": "Chloe Martin", "department": "QA", "salary": 46000 },
+  { "id": 19, "name": "Ben Thompson", "department": "Design", "salary": 64000 },
+  { "id": 20, "name": "Zara Ahmed", "department": "Marketing", "salary": 56000 }
+]

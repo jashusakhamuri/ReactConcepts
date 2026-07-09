@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+.nav-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #ececef;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.nav-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 24px;
+}
+
+.website-logo {
+  width: 140px;
+  object-fit: contain;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+
+.nav-link {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: #1b1b2f;
+  text-decoration: none;
+  letter-spacing: 0.2px;
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background-color: #c9a227;
+  transition: width 0.2s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.cart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cart-badge {
+  background-color: #453f78;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+/* --- Prime / Non-Prime toggle -------------------------------------- */
+.prime-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+
+.prime-toggle:hover {
+  background-color: #f5f5f7;
+}
+
+.prime-toggle-track {
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background-color: #d8d8de;
+  position: relative;
+  transition: background-color 0.25s ease;
+  flex-shrink: 0;
+}
+
+.prime-toggle-on .prime-toggle-track {
+  background: linear-gradient(135deg, #e9c46a, #c9a227);
+}
+
+.prime-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease;
+}
+
+.prime-toggle-on .prime-toggle-thumb {
+  transform: translateX(20px);
+}
+
+.prime-toggle-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #6f6f78;
+  min-width: 78px;
+  text-align: left;
+}
+
+.prime-toggle-on .prime-toggle-label {
+  color: #a5790f;
+}
+
+.logout-desktop-btn {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1.5px solid #1b1b2f;
+  background-color: #ffffff;
+  color: #1b1b2f;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.logout-desktop-btn:hover {
+  background-color: #1b1b2f;
+  color: #ffffff;
+}
+
+.logout-mobile-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.logout-icon {
+  width: 22px;
+}
+
+@media (max-width: 768px) {
+  .nav-menu {
+    gap: 16px;
+  }
+  .logout-desktop-btn {
+    display: none;
+  }
+  .logout-mobile-btn {
+    display: block;
+  }
+  .prime-toggle-label {
+    display: none;
+  }
+}
+
+/*
+CONCEPT NOTES - CSS
+-------------------
+1. Design tokens (kept consistent across every stylesheet in this
+   project): background #ffffff, ink text #1b1b2f, gold "Prime" accent
+   #c9a227 (with a lighter #e9c46a for gradients/hover), plum secondary
+   #453f78 for cart/CTA badges, neutral grey #f5f5f7 for hover/card
+   surfaces. Reusing the same handful of hex values everywhere is what
+   makes the app look designed rather than default-styled.
+
+2. The toggle is built from 3 nested elements (button > track > thumb)
+   rather than a native <input type="checkbox">, purely so we have full
+   control over the sliding pill look. The actual on/off STATE still
+   lives in React (isPrime), the CSS only reacts to the "prime-toggle-on"
+   class - CSS never owns state, it only paints whatever state React
+   gives it.
+
+3. position: sticky + top: 0 keeps the header (and therefore the toggle)
+   reachable while scrolling long product grids, which matters since the
+   toggle is the main way to switch experiences on this page.
+*/

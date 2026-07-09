@@ -1,0 +1,83 @@
+/* =============================================
+   HEADER / NAVIGATION
+   ============================================= */
+
+/*
+  .nav-header must be full width.
+  We use width: 100% and avoid any max-width
+  so the background image stretches edge to edge.
+*/
+.nav-header {
+  width: 100%;
+  background: url('https://assets.ccbp.in/frontend/react-js/books-blog-bg.png')
+    center / cover no-repeat;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/*
+  .header-inner is the wrapper for logo + nav links.
+  Renamed from .blog-container to avoid clashing with
+  the same class name used in BlogItemDetails/index.css —
+  that clash was causing the header to inherit the
+  narrow column styles and break the layout.
+*/
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/*
+  Blog title — white so it stands out on the
+  dark background image.
+*/
+.blog-title {
+  font-family: 'Roboto', sans-serif;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+@media screen and (min-width: 575px) {
+  .blog-title {
+    font-size: 36px;
+  }
+}
+
+/*
+  Nav links row — no bullets, evenly spaced.
+*/
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+  Each link is a pill-shaped button.
+  Easy to tap on mobile too.
+*/
+.nav-link {
+  text-decoration: none;
+  color: #ffffff;
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: background 0.2s ease;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.2);
+}

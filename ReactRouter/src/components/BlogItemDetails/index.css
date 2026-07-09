@@ -1,0 +1,248 @@
+/* =============================================
+   BLOG ITEM DETAILS PAGE
+   ============================================= */
+
+/*
+  Force a light background on the whole page.
+  The dark background in the screenshot was caused
+  by the browser or a parent not having a bg color.
+  We use a very light gray so the white card
+  on top stands out clearly.
+*/
+body {
+  background-color: #f1f5f9;
+  margin: 0;
+}
+
+/*
+  Outer wrapper — takes the full viewport height,
+  centers the card horizontally, and adds breathing
+  room at top and bottom.
+*/
+.blog-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36px 16px 60px;
+  min-height: 100vh;
+  background-color: #f1f5f9;
+}
+
+/* =============================================
+   WHITE CARD — wraps the entire blog post
+   This is the main fix: the card must be
+   clearly visible on the light background.
+   ============================================= */
+.blog-info {
+  width: 100%;
+  max-width: 700px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;              /* clips the hero image to rounded corners */
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.10);
+}
+
+/* =============================================
+   BLOG POST HEADER — title + author
+   Sits inside the card, above the image.
+   Padded separately so it's visually distinct.
+   ============================================= */
+.blog-post-header {
+  padding: 28px 28px 0;
+}
+
+/*
+  Title — left-aligned, large, dark.
+  We removed text-align: center from before
+  because centered long titles look bad.
+*/
+.blog-details-title {
+  font-family: 'Roboto', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1e293b;
+  text-align: left;
+  margin: 0 0 16px;
+  line-height: 1.4;
+}
+
+@media screen and (min-width: 575px) {
+  .blog-details-title {
+    font-size: 26px;
+  }
+}
+
+/*
+  Author row — small avatar + name, left-aligned.
+*/
+.author-details {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.author-pic {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.details-author-name {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+}
+
+/* =============================================
+   HERO IMAGE — full width inside the card,
+   no side padding so it stretches edge-to-edge.
+   ============================================= */
+.blog-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;           /* removes inline gap below the image */
+}
+
+@media screen and (min-width: 575px) {
+  .blog-image {
+    height: 320px;
+  }
+}
+
+/* =============================================
+   BLOG BODY — text content below the image.
+   Padded on all sides so it doesn't touch edges.
+   ============================================= */
+.blog-content {
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+  color: #475569;
+  padding: 24px 28px 32px;
+  margin: 0;
+  text-align: left;          /* never center body text */
+}
+
+/* =============================================
+   LOADING SPINNER
+   Pure CSS rotating circle — no library needed.
+   ============================================= */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+}
+
+@keyframes spin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.custom-spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #e2e8f0;      /* light gray ring */
+  border-top-color: #6366f1;      /* indigo spinning arc */
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.loading-text {
+  margin-top: 16px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  color: #64748b;
+}
+
+/* =============================================
+   ERROR STATE
+   ============================================= */
+.error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  width: 100%;
+}
+
+.error-content {
+  text-align: center;
+  max-width: 420px;
+  background: #ffffff;
+  padding: 40px 32px;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.09);
+}
+
+.error-title {
+  font-family: 'Roboto', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ef4444;
+  margin: 0 0 10px;
+}
+
+.error-message {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  color: #64748b;
+  margin: 0 0 24px;
+}
+
+.retry-button {
+  padding: 11px 28px;
+  background-color: #6366f1;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.retry-button:hover {
+  background-color: #4f46e5;
+}
+
+/* =============================================
+   EMPTY STATE
+   ============================================= */
+.empty-state {
+  text-align: center;
+  color: #64748b;
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  padding: 40px 0;
+}
+
+/* =============================================
+   DEBUG INFO
+   Small, out of the way, only in dev mode.
+   ============================================= */
+.debug-info {
+  margin-top: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 11px;
+  color: #94a3b8;
+  font-family: monospace;
+  width: 100%;
+  max-width: 700px;
+  overflow-x: auto;
+}
+
+.debug-info pre {
+  margin: 0;
+}
